@@ -34,4 +34,779 @@ body {
   width:min(900px,100%);
   background:var(--cream);
   border:5px solid var(--ink);
-  box
+  box-shadow:9px 9px 0 #d88b61;
+  padding:16px;
+  position:relative;
+}
+
+h1 {
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(19px,4vw,30px);
+  line-height:1.6;
+  text-align:center;
+  color:#ed7c45;
+  text-shadow:3px 3px 0 var(--pink);
+  margin:12px 0 8px;
+}
+
+.subtitle {
+  text-align:center;
+  margin-bottom:18px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+
+.stat {
+  background:var(--yellow);
+  border:3px solid var(--ink);
+  padding:10px;
+  text-align:center;
+  font-weight:bold;
+}
+
+.stat span {
+  display:block;
+  font-size:12px;
+  margin-bottom:5px;
+}
+
+.panel {
+  border:3px solid var(--ink);
+  background:#fff0f3;
+  padding:14px;
+  margin:12px 0;
+}
+
+.customer {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.avatar {
+  font-size:42px;
+  background:var(--pink);
+  border:3px solid var(--ink);
+  padding:8px;
+}
+
+.order strong,.label {
+  color:#d66e3d;
+  font-weight:bold;
+}
+
+.order-items {
+  font-size:18px;
+  line-height:1.8;
+}
+
+.stage {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.box {
+  background:white;
+  border:3px solid var(--ink);
+  padding:12px;
+  text-align:center;
+  min-height:125px;
+}
+
+.beat {
+  font-family:'Press Start 2P';
+  font-size:22px;
+  color:#e66d42;
+  margin:14px auto;
+}
+
+.beat.pulse {
+  animation:pulse .18s ease-out;
+}
+
+@keyframes pulse {
+  50% {
+    transform:scale(1.25);
+    color:#ff4f8b;
+  }
+}
+
+.bento {
+  width:100%;
+  min-height:110px;
+  border:4px solid var(--ink);
+  border-radius:12px;
+  background:#ffdf9a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:8px;
+}
+
+.slot {
+  width:55px;
+  height:55px;
+  border:2px dashed #b98a75;
+  border-radius:9px;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+  background:#fff9e9;
+}
+
+.slot.filled {
+  border-style:solid;
+  background:#fff0f3;
+}
+
+.ingredients {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:10px;
+}
+
+button {
+  font-family:'Gowun Dodum',sans-serif;
+  font-weight:bold;
+  font-size:16px;
+  border:3px solid var(--ink);
+  background:var(--yellow);
+  color:var(--ink);
+  padding:11px 5px;
+  cursor:pointer;
+  box-shadow:3px 3px 0 var(--ink);
+}
+
+button:active {
+  transform:translate(2px,2px);
+  box-shadow:1px 1px 0 var(--ink);
+}
+
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.controls {
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+
+.controls button {
+  background:var(--pink);
+  min-width:130px;
+}
+
+#start,.modal button {
+  background:var(--orange);
+  color:white;
+}
+
+.message {
+  text-align:center;
+  min-height:28px;
+  font-weight:bold;
+  margin:12px 0;
+}
+
+.hint {
+  text-align:center;
+  font-size:14px;
+  line-height:1.7;
+  color:#795d5d;
+}
+
+.ranking {
+  border:3px solid var(--ink);
+  background:#fff4cf;
+  padding:14px;
+  margin:16px 0;
+}
+
+.ranking h2 {
+  text-align:center;
+  color:#e66d42;
+  font-size:21px;
+  margin:5px 0 12px;
+}
+
+.rank-item {
+  display:flex;
+  justify-content:space-between;
+  padding:9px;
+  border-bottom:2px dashed #e6b78d;
+  font-weight:bold;
+}
+
+.rank-empty {
+  text-align:center;
+  padding:12px;
+  color:#947b70;
+}
+
+.overlay {
+  position:absolute;
+  inset:0;
+  background:#553b43dd;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:5;
+}
+
+.modal {
+  background:var(--cream);
+  border:5px solid var(--ink);
+  padding:25px;
+  text-align:center;
+  max-width:440px;
+  width:100%;
+  box-shadow:8px 8px 0 var(--orange);
+}
+
+.modal h2 {
+  font-family:'Press Start 2P';
+  font-size:18px;
+  line-height:1.8;
+  color:#e66d42;
+}
+
+.modal p {
+  font-size:17px;
+  line-height:1.8;
+}
+
+.modal button {
+  padding:12px 25px;
+}
+
+.name-input {
+  width:100%;
+  padding:12px;
+  font-size:18px;
+  border:3px solid var(--ink);
+  margin:10px 0;
+  font-family:'Gowun Dodum';
+}
+
+@media(max-width:560px) {
+  .stage { grid-template-columns:1fr; }
+  .ingredients { grid-template-columns:repeat(2,1fr); }
+  .customer { align-items:flex-start; }
+  .game { padding:10px; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+
+<body>
+<main class="game">
+
+<h1>도시락도 락이다!</h1>
+
+<div class="subtitle">
+🎵 비트에 맞춰 맛있는 도시락을 완성해 봐! 🍱
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <span>남은 시간</span>
+    <b id="time">01:00</b>
+  </div>
+  <div class="stat">
+    <span>점수</span>
+    <b id="score">0</b>
+  </div>
+  <div class="stat">
+    <span>남은 생명</span>
+    <b id="lives">❤️❤️❤️</b>
+  </div>
+  <div class="stat">
+    <span>현재 라운드</span>
+    <b id="round">1</b>
+  </div>
+</div>
+
+<section class="panel customer">
+  <div class="avatar">🐻</div>
+  <div class="order">
+    <strong>손님 곰돌이의 주문!</strong>
+    <div class="order-items" id="orderText">
+      게임을 시작하면 주문을 알려줄게!
+    </div>
+  </div>
+</section>
+
+<div class="stage">
+
+<section class="box">
+  <div class="label">🎶 리듬 타임!</div>
+  <div class="beat" id="beat">READY</div>
+  <div id="beatText">시작 버튼을 눌러 줘</div>
+  <div id="tempoText">기본 속도</div>
+</section>
+
+<section class="box">
+  <div class="label">🍱 나의 도시락</div>
+  <div class="bento" id="bento">
+    <div class="slot">🍚</div>
+    <div class="slot">❔</div>
+    <div class="slot">❔</div>
+    <div class="slot">❔</div>
+  </div>
+</section>
+
+</div>
+
+<div class="label" style="text-align:center;margin-top:15px">
+재료를 고르고 박자에 맞춰 톡!
+</div>
+
+<div class="ingredients" id="ingredients">
+  <button disabled>🥚 계란</button>
+  <button disabled>🥦 브로콜리</button>
+  <button disabled>🍅 토마토</button>
+  <button disabled>🥕 당근</button>
+  <button disabled>🍗 치킨</button>
+  <button disabled>🍙 주먹밥</button>
+  <button disabled>🌭 소시지</button>
+  <button disabled>🍓 딸기</button>
+</div>
+
+<div class="message" id="message">
+게임 스타트 창에서 시작 버튼을 눌러 줘!
+</div>
+
+<div class="controls">
+  <button id="start">▶ 게임 시작</button>
+  <button id="beatBtn" disabled>🥁 박자에 맞춰 넣기</button>
+</div>
+
+<div class="hint">
+주문 재료를 확인하고 재료 버튼을 누른 뒤 박자에 맞춰 넣어!
+<br>
+박자에서 벗어나거나 재료가 틀리면 -5점, 생명 1개 감소.
+<br>
+제한 시간은 1분이야.
+<br>
+도시락을 완성할 때마다 다음 라운드로 이동하고,
+박자가 점점 빨라져!
+</div>
+
+<section class="ranking">
+  <h2>🏆 명예의 전당 TOP 5</h2>
+  <div id="rankingList" class="rank-empty">
+    아직 기록이 없어! 첫 번째 주인공이 되어 봐!
+  </div>
+</section>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>게임 스타트!<br>도시락도 락이다!</h2>
+    <p>
+      손님의 주문을 기억하고<br>
+      쿵짝쿵짝 리듬에 맞춰<br>
+      도시락을 완성해 보자!
+      <br><br>
+      제한 시간 60초 · 생명 3개<br>
+      라운드가 올라갈수록 박자가 빨라져!
+    </p>
+    <button id="play">게임 시작!</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+const foods = [
+ {name:'계란',emoji:'🥚'},
+ {name:'브로콜리',emoji:'🥦'},
+ {name:'토마토',emoji:'🍅'},
+ {name:'당근',emoji:'🥕'},
+ {name:'치킨',emoji:'🍗'},
+ {name:'주먹밥',emoji:'🍙'},
+ {name:'소시지',emoji:'🌭'},
+ {name:'딸기',emoji:'🍓'}
+];
+
+let order=[],step=0,score=0,lives=3,time=60;
+let running=false,selected=null,lastBeat=0;
+let beatTimer=null,clock=null,audio=null;
+let ordersDone=0,beatCount=0,beatTimeout=null;
+
+const $ = id => document.getElementById(id);
+
+// 라운드가 올라갈수록 박자 간격이 짧아짐
+function beatInterval() {
+  return Math.max(260,600-(ordersDone*65));
+}
+
+function update() {
+  $('time').textContent=`00:${String(time).padStart(2,'0')}`;
+  $('score').textContent=score;
+  $('lives').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives);
+  $('round').textContent=ordersDone+1;
+  $('tempoText').textContent=
+    `라운드 ${ordersDone+1} · 박자 간격 ${beatInterval()}ms`;
+}
+
+function newOrder() {
+  const pool=[...foods];
+  order=[];
+
+  for(let i=0;i<3;i++) {
+    const n=Math.floor(Math.random()*pool.length);
+    order.push(pool.splice(n,1)[0]);
+  }
+
+  step=0;
+  selected=null;
+
+  $('orderText').textContent=
+    order.map(x=>x.emoji+' '+x.name).join('　→　');
+
+  drawBento();
+
+  $('message').textContent=
+    '주문 확인! 첫 번째 재료부터 넣어 보자!';
+}
+
+function drawBento() {
+  $('bento').innerHTML=
+    '<div class="slot">🍚</div>'+
+    order.map((f,i)=>
+      `<div class="slot ${i<step?'filled':''}">
+        ${i<step?f.emoji:'❔'}
+      </div>`
+    ).join('');
+}
+
+function renderButtons() {
+  $('ingredients').innerHTML=foods.map((f,i)=>
+    `<button ${!running?'disabled':''} data-i="${i}">
+      ${f.emoji} ${f.name}
+    </button>`
+  ).join('');
+
+  document.querySelectorAll('#ingredients button')
+    .forEach(b=>{
+      b.addEventListener('click',()=>{
+        if(!running)return;
+
+        selected=foods[+b.dataset.i];
+
+        document.querySelectorAll('#ingredients button')
+          .forEach(x=>x.style.outline='');
+
+        b.style.outline='4px solid #ff7aa2';
+
+        $('message').textContent=
+          selected.emoji+' '+selected.name+
+          ' 선택! 박자에 맞춰 넣어!';
+      });
+    });
+}
+
+function startAudio() {
+  try {
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return false;
+
+    if(!audio)audio=new AC();
+    if(audio.state==='suspended')audio.resume();
+
+    return true;
+  } catch(e) {
+    return false;
+  }
+}
+
+function beep(kick=true) {
+  try {
+    if(!startAudio())return;
+
+    const now=audio.currentTime;
+    const osc=audio.createOscillator();
+    const gain=audio.createGain();
+
+    osc.type='square';
+
+    if(kick) {
+      osc.frequency.setValueAtTime(110,now);
+      osc.frequency.exponentialRampToValueAtTime(48,now+.12);
+    } else {
+      osc.frequency.setValueAtTime(180,now);
+      osc.frequency.exponentialRampToValueAtTime(95,now+.09);
+    }
+
+    gain.gain.setValueAtTime(.0001,now);
+    gain.gain.linearRampToValueAtTime(.22,now+.006);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+.14);
+
+    osc.connect(gain);
+    gain.connect(audio.destination);
+
+    osc.start(now);
+    osc.stop(now+.15);
+
+  } catch(e) {}
+}
+
+function beat() {
+  if(!running)return;
+
+  lastBeat=performance.now();
+  beatCount++;
+
+  const kick=beatCount%2===1;
+
+  $('beat').textContent=kick?'♪ 쿵!':'♫ 짝!';
+
+  $('beat').classList.remove('pulse');
+  void $('beat').offsetWidth;
+  $('beat').classList.add('pulse');
+
+  $('beatText').textContent='지금이야!';
+
+  beep(kick);
+
+  clearTimeout(beatTimeout);
+
+  beatTimeout=setTimeout(()=>{
+    if(running)$('beat').textContent='♫ 준비!';
+  },230);
+}
+
+function restartBeatTimer() {
+  clearInterval(beatTimer);
+  beatTimer=setInterval(beat,beatInterval());
+}
+
+function lose(msg) {
+  score=Math.max(0,score-5);
+  lives--;
+  selected=null;
+
+  update();
+
+  $('message').textContent=msg+' (-5점)';
+
+  if(lives<=0)endGame(false);
+}
+
+function put() {
+  if(!running)return;
+
+  if(!selected) {
+    $('message').textContent='먼저 넣을 재료를 골라 줘!';
+    return;
+  }
+
+  const diff=Math.abs(performance.now()-lastBeat);
+  const timingWindow=Math.max(150,280-(ordersDone*12));
+
+  if(diff>timingWindow) {
+    lose('앗, 박자가 늦거나 빨랐어!');
+    return;
+  }
+
+  if(selected.name!==order[step].name) {
+    lose('주문과 다른 재료야! 다시 집중!');
+    return;
+  }
+
+  score+=10;
+  step++;
+  selected=null;
+
+  update();
+  drawBento();
+
+  $('message').textContent='찰떡같이 성공! +10점 ✨';
+
+  if(step===order.length) {
+    score+=20;
+    ordersDone++;
+
+    update();
+
+    $('message').textContent=
+      `도시락 완성! +20점 🎉 다음은 라운드 ${ordersDone+1}! 박자가 더 빨라져!`;
+
+    restartBeatTimer();
+
+    setTimeout(()=>{
+      if(running)newOrder();
+    },850);
+  }
+}
+
+function getRanking() {
+  try {
+    return JSON.parse(localStorage.getItem('lunchRanking')||'[]');
+  } catch(e) {
+    return [];
+  }
+}
+
+function saveRanking(name,points) {
+  const ranking=getRanking();
+
+  ranking.push({
+    name,
+    score:points,
+    date:new Date().toLocaleDateString('ko-KR')
+  });
+
+  ranking.sort((a,b)=>b.score-a.score);
+
+  localStorage.setItem(
+    'lunchRanking',
+    JSON.stringify(ranking.slice(0,5))
+  );
+
+  renderRanking();
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function renderRanking() {
+  const r=getRanking();
+
+  $('rankingList').className=r.length?'':'rank-empty';
+
+  $('rankingList').innerHTML=r.length?
+    r.map((x,i)=>`
+      <div class="rank-item">
+        <span>${['🥇','🥈','🥉','4위','5위'][i]} ${esc(x.name)}</span>
+        <span>${x.score}점</span>
+      </div>
+    `).join('')
+    :'아직 기록이 없어! 첫 번째 주인공이 되어 봐!';
+}
+
+function startGame() {
+  startAudio();
+
+  clearInterval(clock);
+  clearInterval(beatTimer);
+  clearTimeout(beatTimeout);
+
+  $('overlay').style.display='none';
+
+  score=0;
+  lives=3;
+  time=60;
+  ordersDone=0;
+  beatCount=0;
+  running=true;
+
+  update();
+  newOrder();
+  renderButtons();
+
+  $('beatBtn').disabled=false;
+  $('start').disabled=true;
+
+  beat();
+  restartBeatTimer();
+
+  clock=setInterval(()=>{
+    time--;
+    update();
+
+    if(time<=0)endGame(true);
+  },1000);
+}
+
+function endGame(timeout) {
+  if(!running)return;
+
+  running=false;
+
+  clearInterval(clock);
+  clearInterval(beatTimer);
+  clearTimeout(beatTimeout);
+
+  $('beatBtn').disabled=true;
+  $('start').disabled=false;
+
+  renderButtons();
+
+  $('overlay').style.display='flex';
+
+  $('overlay').querySelector('.modal').innerHTML=`
+    <h2>${timeout?'시간 종료!':'게임 오버!'}</h2>
+    <p>
+      완성한 도시락: ${ordersDone}개<br>
+      도달한 라운드: ${ordersDone+1}라운드<br>
+      최종 점수: <b>${score}점</b>
+      <br><br>
+      ${timeout?'1분 동안 정말 수고했어!':'생명을 모두 사용했어!'}
+    </p>
+    <input class="name-input" id="playerName"
+      maxlength="12" placeholder="닉네임을 입력해 줘!">
+    <button id="saveScore">🏆 랭킹 등록</button>
+  `;
+
+  $('saveScore').onclick=()=>{
+    const name=$('playerName').value.trim();
+
+    if(!name) {
+      alert('닉네임을 입력해 줘!');
+      return;
+    }
+
+    saveRanking(name,score);
+
+    $('overlay').querySelector('.modal').innerHTML=`
+      <h2>기록 저장 완료!</h2>
+      <p>
+        ${esc(name)}님의 점수<br>
+        <b>${score}점</b>
+        <br><br>
+        🏆 랭킹에 기록했어!
+      </p>
+      <button id="again">다시 도전!</button>
+    `;
+
+    $('again').onclick=startGame;
+  };
+}
+
+$('start').onclick=startGame;
+$('play').onclick=startGame;
+$('beatBtn').onclick=put;
+
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&running) {
+    e.preventDefault();
+    put();
+  }
+});
+
+renderRanking();
+</script>
+
+</body>
+</html>
